@@ -28,8 +28,6 @@ function formatarMoeda(valor) {
 
 function atualizarInterface() {
   totalInscritosEl.textContent = inscritos.length;
-  const totalArrecadado = inscritos.reduce((soma, item) => soma + item.valor, 0);
-  totalArrecadadoEl.textContent = formatarMoeda(totalArrecadado);
 
   listaInscritosEl.innerHTML = "";
   inscritos.forEach((item) => {
@@ -38,8 +36,9 @@ function atualizarInterface() {
     li.textContent = `${item.nome} (${item.idade} anos) — ${tagEstudante} — ${formatarMoeda(item.valor)}`;
     listaInscritosEl.appendChild(li);
   });
-}
 
+
+}
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
